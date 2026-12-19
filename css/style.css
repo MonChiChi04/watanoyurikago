@@ -583,6 +583,12 @@ main {
     word-break: auto-phrase;
     overflow-wrap: anywhere;
   }
+
+  .footer {
+    font-size: clamp(0.625rem, 2.8vw, 0.75rem);
+    padding: 34px 12px;
+    white-space: nowrap;
+  }
 }
 
 /* ===== ページ遷移アニメーション ===== */
