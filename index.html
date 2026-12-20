@@ -7,10 +7,15 @@
     <title>綿の揺籠</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP&display=swap">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 
 <body>
+    <!-- 最初の注意書きオーバーレイ（images/attention.png） -->
+    <div class="attention-overlay" id="attentionOverlay" role="button" tabindex="0" aria-label="タップして開始（音ありでお楽しみください）">
+        <img src="images/attention.png" alt="Play with sound.（音ありでお楽しみください）">
+    </div>
+
     <!-- ページ遷移オーバーレイ -->
     <div class="page-transition" id="pageTransition">
         <div class="page-transition-inner">
@@ -24,10 +29,7 @@
 
     <header class="header"><a href="index.html"><img src="images/logo_white.svg" alt=""></a></header>
     <main>
-        <section class="hero fade-in">
-            <img src="images/logo-white.png" alt="">
-            <p class="sound-notice" id="soundNotice">Play with sound.（音ありでお楽しみください）</p>
-        </section>
+        <section class="hero fade-in"><img src="images/logo-white.png" alt=""></section>
         <section class="about fade-in">
             <h2 class="fade-child">綿の揺籠について</h2>
             <h3 class="fade-child">大人をやめたい日の、秘密の揺籠。</h3>
@@ -47,17 +49,44 @@
         </section>
     </main>
     <footer class="footer fade-in">本サイトはフィクション作品です。実在の団体とは関係ありません。</footer>
-    <script src="js/audioManager.js"></script>
+    <script src="js/audioManager.js?v=2"></script>
     <script>
         if (window.AudioManager) {
             AudioManager.init('top');
         }
-        var soundNotice = document.getElementById('soundNotice');
-        if (soundNotice) {
-            soundNotice.addEventListener('click', function () {
-                if (window.AudioManager) AudioManager.unlock();
+
+        /* ===== TOP最初の注意書きオーバーレイ（images/attention.png） ===== */
+        (function () {
+            var attention = document.getElementById('attentionOverlay');
+            if (!attention) return;
+
+            var dismissed = false;
+            // 表示直後にフェードイン
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    attention.classList.add('is-visible');
+                });
             });
-        }
+
+            function dismissAttention() {
+                if (dismissed) return;
+                dismissed = true;
+                if (window.AudioManager) AudioManager.unlock();
+                attention.classList.add('is-leaving');
+                attention.classList.remove('is-visible');
+                setTimeout(function () {
+                    attention.style.display = 'none';
+                }, 850);
+            }
+
+            attention.addEventListener('click', dismissAttention);
+            attention.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    dismissAttention();
+                }
+            });
+        })();
 
         /* ===== ページ遷移アニメーション ===== */
         (function () {
