@@ -38,6 +38,12 @@
         </div>
     </main>
     <footer class="footer">本サイトはフィクション作品です。実在の団体とは関係ありません。</footer>
+    <script src="js/audioManager.js"></script>
+    <script>
+        if (window.AudioManager) {
+            AudioManager.init('quiz');
+        }
+    </script>
     <script src="js/main.js"></script>
     <script>
         /* ===== ページ遷移アニメーション（通常リンク用） ===== */
@@ -65,9 +71,15 @@
                 if (!href || href.startsWith('#') || href.startsWith('javascript') ||
                     href.startsWith('http') || link.target === '_blank') return;
                 e.preventDefault();
+                if (window.AudioManager) {
+                    AudioManager.unlock();
+                    var nextTrack = AudioManager.getTrackFromHref(href);
+                    if (nextTrack) AudioManager.crossfadeTo(nextTrack);
+                }
                 overlay.classList.add('is-active');
                 setTimeout(function () { overlay.classList.add('is-animating'); }, 50);
                 setTimeout(function () {
+                    if (window.AudioManager) AudioManager.saveState();
                     document.documentElement.classList.add('is-page-transitioning');
                     location.href = href;
                 }, 4400);

@@ -24,7 +24,10 @@
 
     <header class="header"><a href="index.html"><img src="images/logo_white.svg" alt=""></a></header>
     <main>
-        <section class="hero fade-in"><img src="images/logo-white.png" alt=""></section>
+        <section class="hero fade-in">
+            <img src="images/logo-white.png" alt="">
+            <p class="sound-notice" id="soundNotice">Play with sound.（音ありでお楽しみください）</p>
+        </section>
         <section class="about fade-in">
             <h2 class="fade-child">綿の揺籠について</h2>
             <h3 class="fade-child">大人をやめたい日の、秘密の揺籠。</h3>
@@ -44,7 +47,18 @@
         </section>
     </main>
     <footer class="footer fade-in">本サイトはフィクション作品です。実在の団体とは関係ありません。</footer>
+    <script src="js/audioManager.js"></script>
     <script>
+        if (window.AudioManager) {
+            AudioManager.init('top');
+        }
+        var soundNotice = document.getElementById('soundNotice');
+        if (soundNotice) {
+            soundNotice.addEventListener('click', function () {
+                if (window.AudioManager) AudioManager.unlock();
+            });
+        }
+
         /* ===== ページ遷移アニメーション ===== */
         (function () {
             var overlay = document.getElementById('pageTransition');
@@ -79,6 +93,15 @@
 
                 e.preventDefault();
 
+                /* ユーザー操作をきっかけにBGM解放＆ローディング中にフェード切り替え */
+                if (window.AudioManager) {
+                    AudioManager.unlock();
+                    var nextTrack = AudioManager.getTrackFromHref(href);
+                    if (nextTrack) {
+                        AudioManager.crossfadeTo(nextTrack);
+                    }
+                }
+
                 /* オーバーレイをフェードインさせる */
                 overlay.classList.add('is-active');
 
@@ -89,6 +112,7 @@
 
                 /* 4秒のアニメーション + 余韻を持って遷移 */
                 setTimeout(function () {
+                    if (window.AudioManager) AudioManager.saveState();
                     document.documentElement.classList.add('is-page-transitioning');
                     location.href = href;
                 }, 4400);

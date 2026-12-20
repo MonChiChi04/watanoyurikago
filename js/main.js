@@ -217,6 +217,7 @@ if (document.getElementById("choices")) {
   }
 
   function pick(i) {
+    if (window.AudioManager) AudioManager.unlock();
     answers.push(i);
     const item = QUESTIONS[now];
 
@@ -274,11 +275,17 @@ if (document.getElementById("choices")) {
         if (overlay) {
           overlay.classList.add('is-active');
 
+          // ローディング中に quiz → birth へフェード切り替え
+          if (window.AudioManager) {
+            AudioManager.crossfadeTo('birth');
+          }
+
           var textEl = document.getElementById('transitionLoadingText');
           if (textEl) {
             runLoadingSequence(overlay, textEl, LOADING_PHRASES, function () {
               // 全フレーズ完了後に結果ページへ遷移
               setTimeout(function () {
+                if (window.AudioManager) AudioManager.saveState();
                 document.documentElement.classList.add('is-page-transitioning');
                 location.href = dest;
               }, 300);
@@ -287,11 +294,13 @@ if (document.getElementById("choices")) {
             // フォールバック（テキスト要素がない場合）
             overlay.classList.add('is-animating');
             setTimeout(function () {
+              if (window.AudioManager) AudioManager.saveState();
               document.documentElement.classList.add('is-page-transitioning');
               location.href = dest;
             }, 4400);
           }
         } else {
+          if (window.AudioManager) AudioManager.saveState();
           location.href = dest;
         }
       }, 400); // フェードアウト完了待ち

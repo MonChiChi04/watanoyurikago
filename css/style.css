@@ -591,6 +591,66 @@ main {
   }
 }
 
+/* ===== 音あり案内（TOPページ） ===== */
+.sound-notice {
+  margin-top: 24px;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, .92);
+  text-shadow: 0 1px 6px rgba(120, 63, 103, .55);
+  padding: 0 16px;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+/* ===== BGMミュートボタン ===== */
+.bgm-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100000;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .7);
+  background: rgba(161, 140, 166, .88);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(120, 63, 103, .28);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background .25s ease, transform .2s ease, opacity .25s ease;
+}
+
+.bgm-toggle:hover,
+.bgm-toggle:focus-visible {
+  background: var(--c-dark);
+  transform: scale(1.05);
+}
+
+.bgm-toggle.is-muted {
+  background: rgba(182, 179, 192, .85);
+  opacity: .85;
+}
+
+@media (max-width:768px) {
+  .sound-notice {
+    margin-top: 18px;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .bgm-toggle {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
 /* ===== ページ遷移アニメーション ===== */
 .page-transition {
   position: fixed;
